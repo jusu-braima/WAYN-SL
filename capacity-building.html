@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacity Building - West African Youth Network</title>
+    <link rel="icon" type="image/x-icon" href="#">
+    <!-- Font Awesome 6 (free icons) for better visuals, but all styling is inline CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body style="margin:0; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background:#f8fafc; color:#1e293b; line-height:1.5;">
+
+<!-- Simple Header with Home Button (inline styles) -->
+<header style="background:linear-gradient(135deg, #0f2b3d 0%, #1a4a6f 100%); color:white; padding:1rem 0; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+    <div style="max-width:1280px; margin:0 auto; padding:0 2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <a href="#" style="background:rgba(255,255,255,0.15); backdrop-filter:blur(4px); text-decoration:none; color:white; padding:0.6rem 1.2rem; border-radius:50px; font-weight:500; display:inline-flex; align-items:center; gap:0.5rem; transition:0.2s; border:1px solid rgba(255,255,255,0.2);" 
+           onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+            <span style="font-size:1.2rem;">🏠</span>
+            <span>Back to Home</span>
+        </a>
+        <div style="text-align:center; flex:1;">
+            <h1 style="margin:0; font-size:2rem; letter-spacing:-0.5px;">Capacity Building</h1>
+            <p style="margin:0.25rem 0 0; opacity:0.9; font-size:1rem;">Empowering Youth Through Skills Development and Training</p>
+        </div>
+        <div style="width:120px;"></div> <!-- spacer for flex balance -->
+    </div>
+</header>
+
+<!-- Main Content -->
+<main>
+    <!-- Hero Section with stats (inline) -->
+    <section style="background: linear-gradient(112deg, #eef2ff 0%, #ffffff 100%); padding: 3rem 1rem;">
+        <div style="max-width:1280px; margin:0 auto; text-align:center;">
+            <h2 style="font-size:2.5rem; margin:0 0 1rem; background: linear-gradient(135deg, #0f2b3d, #2c6e9e); background-clip:text; -webkit-background-clip:text; color:transparent;">Transform Your Potential into Power</h2>
+            <p style="font-size:1.2rem; max-width:700px; margin:0 auto 2rem; color:#334155;">Comprehensive skills training programs designed to equip young people with practical abilities for personal and professional growth</p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:2.5rem; margin-top:1rem;">
+                <div style="background:white; padding:1rem 2rem; border-radius:32px; box-shadow:0 10px 20px rgba(0,0,0,0.05); min-width:140px;">
+                    <span style="display:block; font-size:2.2rem; font-weight:800; color:#1e4a76;">2,450+</span>
+                    <span style="font-weight:500; color:#475569;">Youth Trained</span>
+                </div>
+                <div style="background:white; padding:1rem 2rem; border-radius:32px; box-shadow:0 10px 20px rgba(0,0,0,0.05); min-width:140px;">
+                    <span style="display:block; font-size:2.2rem; font-weight:800; color:#1e4a76;">12</span>
+                    <span style="font-weight:500; color:#475569;">Skills Areas</span>
+                </div>
+                <div style="background:white; padding:1rem 2rem; border-radius:32px; box-shadow:0 10px 20px rgba(0,0,0,0.05); min-width:140px;">
+                    <span style="display:block; font-size:2.2rem; font-weight:800; color:#1e4a76;">94%</span>
+                    <span style="font-weight:500; color:#475569;">Success Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Training Categories (dynamic filter + grid) with inline styling -->
+    <section style="padding: 4rem 1rem; background:#ffffff;">
+        <div style="max-width:1280px; margin:0 auto;">
+            <div style="text-align:center; margin-bottom:2.5rem;">
+                <h2 style="font-size:2rem; color:#0f2b3d;">Skills Training Programs</h2>
+                <p style="color:#475569; max-width:600px; margin:0.5rem auto 0;">Comprehensive training in diverse skill areas to enhance employability and personal development</p>
+            </div>
+            <!-- Filter Buttons (inline) -->
+            <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:2.5rem;" id="filterButtonsContainer">
+                <button data-filter="all" class="filter-btn" style="background:#1e4a76; color:white; border:none; padding:0.6rem 1.4rem; border-radius:40px; font-weight:600; cursor:pointer; transition:0.2s;">All Programs</button>
+                <button data-filter="driving" class="filter-btn" style="background:#e2e8f0; color:#1e293b; border:none; padding:0.6rem 1.4rem; border-radius:40px; font-weight:600; cursor:pointer; transition:0.2s;">🚗 Driving</button>
+                <button data-filter="computer" class="filter-btn" style="background:#e2e8f0; color:#1e293b; border:none; padding:0.6rem 1.4rem; border-radius:40px; font-weight:600; cursor:pointer; transition:0.2s;">💻 Computer</button>
+                <button data-filter="art" class="filter-btn" style="background:#e2e8f0; color:#1e293b; border:none; padding:0.6rem 1.4rem; border-radius:40px; font-weight:600; cursor:pointer; transition:0.2s;">🎨 Drawing & Art</button>
+                <button data-filter="craft" class="filter-btn" style="background:#e2e8f0; color:#1e293b; border:none; padding:0.6rem 1.4rem; border-radius:40px; font-weight:600; cursor:pointer; transition:0.2s;">🧵 Arts & Crafts</button>
+                <button data-filter="sports" class="filter-btn" style="background:#e2e8f0; color:#1e293b; border:none; padding:0.6rem 1.4rem; border-radius:40px; font-weight:600; cursor:pointer; transition:0.2s;">⚽ Sports</button>
+            </div>
+            <!-- Categories Grid (cards) -->
+            <div id="categoriesGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:2rem;">
+                <!-- Cards JS injected, but static fallback: inline generation will be done via script -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Training Sections (Driving + Computer + Art etc - merged inline) -->
+    <section style="background:#f1f5f9; padding: 3rem 1rem;">
+        <div style="max-width:1280px; margin:0 auto;">
+            <!-- Driving details -->
+            <div id="driving-details" style="background:white; border-radius:32px; margin-bottom:3rem; box-shadow:0 12px 30px rgba(0,0,0,0.05); overflow:hidden;">
+                <div style="background:linear-gradient(120deg,#0b3b2f,#1f6e5c); padding:1.5rem 2rem;">
+                    <h2 style="margin:0; color:white;">Driving Skills Training Program</h2>
+                    <p style="margin:0.25rem 0 0; color:#d1fae5;">Comprehensive driver education for personal and commercial purposes</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:2rem; padding:2rem;">
+                    <div style="flex:1; min-width:240px;">
+                        <div style="background:#eef2ff; border-radius:24px; height:200px; display:flex; align-items:center; justify-content:center; font-size:4rem; color:#1e4a76;">🚗💨</div>
+                    </div>
+                    <div style="flex:2;">
+                        <h3>Program Overview</h3>
+                        <p>Our driving skills program provides comprehensive training for individuals seeking to obtain their driver's license and develop professional driving capabilities. Theoretical knowledge + practical experience.</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0;">
+                            <div style="background:#f1f5f9; border-radius:20px; padding:0.5rem 1rem;"><strong>⏱️ Duration:</strong> 3 Months</div>
+                            <div style="background:#f1f5f9; border-radius:20px; padding:0.5rem 1rem;"><strong>👥 Class Size:</strong> 15 per Batch</div>
+                            <div style="background:#f1f5f9; border-radius:20px; padding:0.5rem 1rem;"><strong>🎯 Success:</strong> 98% License Acquisition</div>
+                        </div>
+                        <h4>Curriculum Modules</h4>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem;">
+                            <div style="background:#f9fafb; border-radius:20px; padding:1rem;"><span style="font-size:2rem;">📚</span><h5 style="margin:0.5rem 0;">Theory Classes</h5><ul style="margin:0; padding-left:1.2rem;"><li>Traffic rules</li><li>Road signs</li><li>Defensive driving</li></ul></div>
+                            <div style="background:#f9fafb; border-radius:20px; padding:1rem;"><span style="font-size:2rem;">🚗</span><h5 style="margin:0.5rem 0;">Practical Training</h5><ul><li>Vehicle control</li><li>Maneuvering</li><li>Highway driving</li></ul></div>
+                            <div style="background:#f9fafb; border-radius:20px; padding:1rem;"><span style="font-size:2rem;">🛠️</span><h5 style="margin:0.5rem 0;">Vehicle Maintenance</h5><ul><li>Basic repairs</li><li>Safety checks</li><li>Emergency fixes</li></ul></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Skills Details -->
+            <div id="computer-details" style="background:white; border-radius:32px; margin-bottom:3rem; box-shadow:0 12px 30px rgba(0,0,0,0.05); overflow:hidden;">
+                <div style="background:linear-gradient(120deg,#2c3e66,#1e4a76); padding:1.5rem 2rem;">
+                    <h2 style="margin:0; color:white;">Computer Skills Training Program</h2>
+                    <p style="margin:0.25rem 0 0; color:#b8d0ff;">Digital literacy and IT skills for the modern workforce</p>
+                </div>
+                <div style="padding:2rem;">
+                    <div style="display:flex; flex-wrap:wrap; gap:2rem;">
+                        <div style="flex:1; min-width:200px; background:#f0f4fe; border-radius:28px; display:flex; align-items:center; justify-content:center; font-size:3.5rem;">💻⚡</div>
+                        <div style="flex:2;">
+                            <h3>Program Overview</h3>
+                            <p>Equips participants with essential digital literacy, from basic operations to advanced software, preparing for digital economy careers.</p>
+                            <h4>Course Tracks</h4>
+                            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin-top:1rem;">
+                                <div style="border-left:4px solid #2c6e9e; background:#f8fafc; padding:1rem; border-radius:16px;"><div style="font-weight:800; color:#1e4a76;">Beginner</div><h5>Digital Literacy Foundation</h5><ul><li>Computer basics</li><li>Internet & email</li><li>MS Word</li></ul></div>
+                                <div style="border-left:4px solid #2c6e9e; background:#f8fafc; padding:1rem; border-radius:16px;"><div style="font-weight:800; color:#1e4a76;">Intermediate</div><h5>Office Productivity</h5><ul><li>Advanced Office</li><li>Excel data</li><li>PowerPoint</li></ul></div>
+                                <div style="border-left:4px solid #2c6e9e; background:#f8fafc; padding:1rem; border-radius:16px;"><div style="font-weight:800; color:#1e4a76;">Advanced</div><h5>Professional Skills</h5><ul><li>Graphic design</li><li>Web development</li><li>Digital marketing</li></ul></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Software proficiency bars (inline) -->
+                    <div style="margin-top:2rem;">
+                        <h4>Software Proficiency</h4>
+                        <div><span>📝 MS Word</span><div style="background:#e2e8f0; border-radius:20px; height:10px; width:100%; margin:6px 0 12px;"><div style="width:95%; background:#1e4a76; height:10px; border-radius:20px;"></div></div></div>
+                        <div><span>📊 Excel</span><div style="background:#e2e8f0; border-radius:20px; height:10px; width:100%; margin:6px 0 12px;"><div style="width:85%; background:#1e4a76; height:10px; border-radius:20px;"></div></div></div>
+                        <div><span>🎨 Photoshop</span><div style="background:#e2e8f0; border-radius:20px; height:10px; width:100%; margin:6px 0 12px;"><div style="width:70%; background:#1e4a76; height:10px; border-radius:20px;"></div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drawing & Art, Arts & Crafts, Sports, Facilitation etc - quick additional samples -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:2rem;">
+                <div style="background:white; border-radius:28px; padding:1.5rem; box-shadow:0 8px 20px rgba(0,0,0,0.05);"><h3 style="color:#0f2b3d;">🎨 Drawing & Art</h3><p>Master sketching, painting, digital illustration. Portfolio development & creative expression.</p><span style="background:#f59e0b20; padding:0.2rem 0.8rem; border-radius:20px; font-size:0.8rem;">12 weeks · Hands-on</span></div>
+                <div style="background:white; border-radius:28px; padding:1.5rem; box-shadow:0 8px 20px rgba(0,0,0,0.05);"><h3 style="color:#0f2b3d;">🧵 Arts & Crafts</h3><p>Traditional weaving, beadwork, textile design, upcycling craft, entrepreneurship for artisans.</p><span style="background:#f59e0b20; padding:0.2rem 0.8rem; border-radius:20px;">8 weeks · Materials included</span></div>
+                <div style="background:white; border-radius:28px; padding:1.5rem; box-shadow:0 8px 20px rgba(0,0,0,0.05);"><h3 style="color:#0f2b3d;">⚽ Sports Leadership</h3><p>Coaching, sports management, teamwork, fitness training & youth sports organizing.</p><span style="background:#f59e0b20; padding:0.2rem 0.8rem; border-radius:20px;">10 weeks · Certification</span></div>
+                <div style="background:white; border-radius:28px; padding:1.5rem; box-shadow:0 8px 20px rgba(0,0,0,0.05);"><h3 style="color:#0f2b3d;">🗣️ Facilitation Skills</h3><p>Public speaking, workshop design, conflict resolution, group dynamics & leadership.</p><span style="background:#f59e0b20; padding:0.2rem 0.8rem; border-radius:20px;">6 weeks · Advanced</span></div>
+                <div style="background:white; border-radius:28px; padding:1.5rem; box-shadow:0 8px 20px rgba(0,0,0,0.05);"><h3 style="color:#0f2b3d;">⚖️ Advocacy & Policy</h3><p>Human rights, community organizing, policy drafting, campaign strategies for change.</p><span style="background:#f59e0b20; padding:0.2rem 0.8rem; border-radius:20px;">8 weeks · Mentorship</span></div>
+                <div style="background:white; border-radius:28px; padding:1.5rem; box-shadow:0 8px 20px rgba(0,0,0,0.05);"><h3 style="color:#0f2b3d;">✍️ Creative Writing</h3><p>Storytelling, poetry, journalism, content creation, and digital publishing.</p><span style="background:#f59e0b20; padding:0.2rem 0.8rem; border-radius:20px;">10 weeks · Workshop</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Approach -->
+    <section style="padding:4rem 1rem; background:#ffffff;">
+        <div style="max-width:1280px; margin:0 auto; text-align:center;">
+            <h2 style="font-size:2rem;">Our Training Approach</h2>
+            <p style="color:#475569;">Practical, hands-on learning methodology designed for real-world application</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2rem; margin-top:3rem;">
+                <div style="background:#f8fafc; border-radius:28px; padding:1.8rem;"><div style="font-size:2.5rem;">🎯</div><h3>Practical Focus</h3><p>80% hands-on training with real projects</p></div>
+                <div style="background:#f8fafc; border-radius:28px; padding:1.8rem;"><div style="font-size:2.5rem;">👨‍🏫</div><h3>Expert Trainers</h3><p>Industry professionals with practical experience</p></div>
+                <div style="background:#f8fafc; border-radius:28px; padding:1.8rem;"><div style="font-size:2.5rem;">📊</div><h3>Progress Tracking</h3><p>Regular assessments and feedback</p></div>
+                <div style="background:#f8fafc; border-radius:28px; padding:1.8rem;"><div style="font-size:2.5rem;">🤝</div><h3>Mentorship</h3><p>Ongoing support & career guidance</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories (inline dynamic, quick populated) -->
+    <section style="background:#f1f5f9; padding:3rem 1rem;">
+        <div style="max-width:1280px; margin:0 auto; text-align:center;">
+            <h2 style="font-size:2rem;">Success Stories</h2>
+            <p>Inspiring journeys of youth transformed through our training programs</p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; margin-top:2rem;">
+                <div style="background:white; border-radius:28px; max-width:320px; padding:1.5rem;"><i class="fas fa-user-graduate" style="font-size:2rem; color:#1e4a76;"></i><p style="font-style:italic; margin:1rem 0;">“Driving program changed my life — now I run a delivery business.”</p><strong>— Amina D. (Senegal)</strong></div>
+                <div style="background:white; border-radius:28px; max-width:320px; padding:1.5rem;"><i class="fas fa-laptop-code" style="font-size:2rem; color:#1e4a76;"></i><p style="font-style:italic;">“Computer skills landed me a remote job within months! Incredible support.”</p><strong>— Kofi M. (Ghana)</strong></div>
+                <div style="background:white; border-radius:28px; max-width:320px; padding:1.5rem;"><i class="fas fa-palette" style="font-size:2rem; color:#1e4a76;"></i><p style="font-style:italic;">“Arts & Crafts program helped me start my brand. Now exporting across WA.”</p><strong>— Fatou B. (Mali)</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section style="background:linear-gradient(135deg,#0f2b3d,#1e4a76); color:white; padding:3rem 1rem; text-align:center;">
+        <div style="max-width:900px; margin:0 auto;">
+            <h2 style="font-size:2rem;">Ready to Transform Your Skills?</h2>
+            <p style="margin:1rem 0;">Join our next training cohort and start your journey to personal and professional growth</p>
+            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+                <a href="#" style="background:#facc15; color:#0f2b3d; padding:0.8rem 2rem; border-radius:60px; text-decoration:none; font-weight:800; transition:0.2s;">Apply for Training</a>
+                <a href="#" style="background:transparent; border:2px solid white; padding:0.8rem 2rem; border-radius:60px; text-decoration:none; color:white; font-weight:600;">Contact Our Team</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer style="background:#0b2a3b; color:#94a3b8; padding:2rem 1rem; text-align:center;">
+    <div style="max-width:1280px; margin:0 auto;">
+        <p>&copy; 2025 West African Youth Network. Empowering youth through skills development and capacity building.</p>
+        <div style="margin-top:1rem; display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
+            <a href="#" style="color:#cbd5e1; text-decoration:none;">← Return to WAYN Homepage</a>
+            <a href="#" style="color:#cbd5e1; text-decoration:none;">📚 View Training Resources</a>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript for dynamic category grid + filter (inline) -->
+<script>
+    // Skill categories data
+    const skillsData = [
+        { id: 1, name: "Professional Driving", category: "driving", icon: "🚗", desc: "Full driving certification & defensive driving.", duration: "3 months", bg: "#e9f5f0" },
+        { id: 2, name: "Computer & IT Essentials", category: "computer", icon: "💻", desc: "Digital literacy, MS Office, basic coding.", duration: "12 weeks", bg: "#eef2ff" },
+        { id: 3, name: "Drawing & Illustration", category: "art", icon: "🎨", desc: "Sketching, painting, digital art.", duration: "10 weeks", bg: "#fff3e3" },
+        { id: 4, name: "Arts & Crafts Enterprise", category: "craft", icon: "🧵", desc: "Beadwork, textile design, small business.", duration: "8 weeks", bg: "#fce7f3" },
+        { id: 5, name: "Sports Coaching & Mgmt", category: "sports", icon: "⚽", desc: "Trainer certification, team leadership.", duration: "10 weeks", bg: "#e0f2fe" },
+        { id: 6, name: "Facilitation & Leadership", category: "facilitation", icon: "🗣️", desc: "Public speaking, workshop facilitation.", duration: "6 weeks", bg: "#f1f5f9" },
+        { id: 7, name: "Advocacy & Policy", category: "advocacy", icon: "⚖️", desc: "Human rights, policy campaigns.", duration: "8 weeks", bg: "#fef9c3" },
+        { id: 8, name: "Creative Writing", category: "writing", icon: "✍️", desc: "Storytelling, digital content.", duration: "10 weeks", bg: "#e6f7f0" }
+    ];
+
+    function renderCards(filter = "all") {
+        const grid = document.getElementById("categoriesGrid");
+        if (!grid) return;
+        const filtered = filter === "all" ? skillsData : skillsData.filter(item => item.category === filter);
+        if (filtered.length === 0) {
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">No programs match this category.</div>`;
+            return;
+        }
+        grid.innerHTML = filtered.map(item => `
+            <div style="background:${item.bg || '#ffffff'}; border-radius:28px; padding:1.6rem; box-shadow:0 10px 25px rgba(0,0,0,0.05); transition:transform 0.2s;">
+                <div style="font-size:2.8rem;">${item.icon}</div>
+                <h3 style="margin:0.75rem 0 0.25rem; font-size:1.5rem;">${item.name}</h3>
+                <p style="color:#475569;">${item.desc}</p>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem;">
+                    <span style="background:#e2e8f0; border-radius:30px; padding:0.2rem 1rem; font-size:0.8rem;">⏱️ ${item.duration}</span>
+                    <span style="font-weight:600; color:#1e4a76;">Learn More →</span>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // Filter buttons active toggle + inline styling dynamic
+    function initFilters() {
+        const btns = document.querySelectorAll(".filter-btn");
+        btns.forEach(btn => {
+            btn.addEventListener("click", function(e) {
+                const filterVal = this.getAttribute("data-filter");
+                renderCards(filterVal);
+                // update button styles inline
+                btns.forEach(b => {
+                    if (b === this) {
+                        b.style.backgroundColor = "#1e4a76";
+                        b.style.color = "white";
+                    } else {
+                        b.style.backgroundColor = "#e2e8f0";
+                        b.style.color = "#1e293b";
+                    }
+                });
+            });
+        });
+        renderCards("all");
+        // set first button active style
+        const allBtn = document.querySelector('[data-filter="all"]');
+        if(allBtn) { allBtn.style.backgroundColor = "#1e4a76"; allBtn.style.color = "white"; }
+    }
+
+    // Additional effect: hover for stat cards smooth, but all inline mostly
+    document.addEventListener("DOMContentLoaded", () => {
+        initFilters();
+        // also ensure any missing image placeholders are graceful.
+        const imgs = document.querySelectorAll('img');
+        imgs.forEach(img => {
+            img.onerror = function() { this.style.display = 'none'; };
+        });
+        // modal demo not needed but registration placeholder is not interactive; scripts safe.
+    });
+</script>
+</body>
+</html>

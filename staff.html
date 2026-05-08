@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="membership.staff.title">Core Staff - West African Youth Network</title>
+    <link rel="icon" type="image/x-icon" href="images/WAYN_Logo.webp">
+    <link rel="icon" type="image/png" href="images/WAYN_Logo.webp">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Styles */
+        .wayn-navbar {
+            background: linear-gradient(135deg, #1a472a 0%, #0d2818 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-decoration: none;
+            padding: 15px 0;
+        }
+
+        .navbar-logo {
+            height: 45px;
+            width: auto;
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 10px 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255,215,0,0.2);
+            color: #ffd700;
+        }
+
+        .dropdown-toggle::after {
+            content: " ▼";
+            font-size: 10px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 8px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f0f0f0;
+            padding-left: 25px;
+        }
+
+        .dropdown-item.active {
+            background-color: #1a472a;
+            color: white;
+        }
+
+        /* Hero Section */
+        .membership-hero {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .membership-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Back Home Button */
+        .back-home {
+            margin: 30px 0;
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #2e7d32;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .back-home-btn:hover {
+            background: #1b5e20;
+            transform: translateX(-5px);
+        }
+
+        .back-arrow {
+            font-size: 1.2rem;
+        }
+
+        /* Staff Section */
+        .membership-section {
+            padding: 40px 0 60px;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* Staff Card */
+        .staff-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .staff-avatar {
+            flex-shrink: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .staff-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .staff-initials {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            display: none;
+        }
+
+        .staff-info {
+            flex: 1;
+        }
+
+        .staff-info h3 {
+            font-size: 1.1rem;
+            color: #1a472a;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .staff-role {
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .staff-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .contact-link {
+            color: #555;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .contact-link:hover {
+            color: #4406ef;
+        }
+
+        .contact-link[href^="mailto"]::before {
+            content: "📧";
+            font-size: 0.85rem;
+        }
+
+        .contact-link[href^="tel"]::before {
+            content: "📞";
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar-toggle {
+                display: block;
+            }
+
+            .navbar-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            .navbar-menu.active {
+                display: flex;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                padding-left: 20px;
+                background: rgba(255,255,255,0.1);
+                display: none;
+            }
+
+            .nav-item:hover .dropdown-menu {
+                display: block;
+            }
+
+            .dropdown-item {
+                color: white;
+            }
+
+            .membership-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .staff-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .staff-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .staff-avatar {
+                margin: 0 auto;
+            }
+
+            .staff-contact {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            .navbar-logo {
+                height: 35px;
+            }
+
+            .membership-hero {
+                padding: 40px 0;
+            }
+
+            .membership-hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .staff-card {
+                padding: 15px;
+            }
+
+            .staff-info h3 {
+                font-size: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .staff-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .staff-card:nth-child(1) { animation-delay: 0.1s; }
+        .staff-card:nth-child(2) { animation-delay: 0.15s; }
+        .staff-card:nth-child(3) { animation-delay: 0.2s; }
+        .staff-card:nth-child(4) { animation-delay: 0.25s; }
+        .staff-card:nth-child(5) { animation-delay: 0.3s; }
+        .staff-card:nth-child(6) { animation-delay: 0.35s; }
+        .staff-card:nth-child(7) { animation-delay: 0.4s; }
+        .staff-card:nth-child(8) { animation-delay: 0.45s; }
+        .staff-card:nth-child(9) { animation-delay: 0.5s; }
+        .staff-card:nth-child(10) { animation-delay: 0.55s; }
+        .staff-card:nth-child(11) { animation-delay: 0.6s; }
+        .staff-card:nth-child(12) { animation-delay: 0.65s; }
+
+        /* Print Styles */
+        @media print {
+            .wayn-navbar, .back-home, .navbar-toggle {
+                display: none;
+            }
+
+            .staff-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .contact-link {
+                color: black;
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="wayn-navbar">
+        <div class="navbar-container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/WAYN_Logo.webp" alt="West African Youth Network Logo" class="navbar-logo">
+                WAYN Sierra Leone
+            </a>
+            <button class="navbar-toggle" aria-label="Toggle navigation">☰</button>
+            <ul class="navbar-menu">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="navigation.home">Home</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle">About Us</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="about.html" data-i18n="navigation.about">About WAYN</a></li>
+                        <li><a class="dropdown-item" href="vision.html" data-i18n="about.vision.title">Vision</a></li>
+                        <li><a class="dropdown-item" href="mission.html" data-i18n="about.mission.title">Mission</a></li>
+                        <li><a class="dropdown-item" href="mandate.html" data-i18n="about.mandate.title">Core Mandate</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active">Membership</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="membership.html" data-i18n="membership.board.title">Our Board Members</a></li>
+                        <li><a class="dropdown-item" href="partners.html" data-i18n="membership.partners.title">Our Major Partners</a></li>
+                        <li><a class="dropdown-item active" href="staff.html" data-i18n="membership.staff.title">Core Staff List</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="programs.html" data-i18n="navigation.programs">Programs & Projects</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle">Review Tools</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="capacity-building.html" data-i18n="navigation.review">Capacity Building</a></li>
+                        <li><a class="dropdown-item" href="resources.html">Resources</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle">Media</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="newsletter.html" data-i18n="navigation.media">Newsletter</a></li>
+                        <li><a class="dropdown-item" href="social-media.html">Social Media</a></li>
+                        <li><a class="dropdown-item" href="videos.html">Video Library</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="jobs.html" data-i18n="navigation.jobs">Jobs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="membership-container">
+        <div class="membership-hero">
+            <div class="container">
+                <h1 data-i18n="membership.staff.title">Core Staff List 2024/2025</h1>
+                <p class="hero-subtitle" data-i18n="membership.staff.subtitle">Our dedicated team driving WAYN's initiatives forward</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Back to Home Button -->
+            <div class="back-home">
+                <a href="index.html" class="back-home-btn">
+                    <span class="back-arrow">←</span>
+                    <span data-i18n="membership.backToHome">Back to Home</span>
+                </a>
+            </div>
+
+            <!-- Core Staff Section -->
+            <section class="membership-section staff-section">
+                <div class="staff-grid">
+                    <!-- Staff Member 1 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/James Fortune.jpeg" alt="James Fortune" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">JF</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>JAMES FORTUNE (ESQ)</h3>
+                            <p class="staff-role">Executive Director</p>
+                            <div class="staff-contact">
+                                <a href="mailto:jamesfortune602@gmail.com" class="contact-link">jamesfortune602@gmail.com</a>
+                                <a href="tel:+23276576166" class="contact-link">+23276576166</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 2 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/EDWIN NYAMOH.jpg" alt="Edwin Nyamoh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">EN</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>EDWIN NYAMOH</h3>
+                            <p class="staff-role">Deputy Director</p>
+                            <div class="staff-contact">
+                                <a href="mailto:edwinnyamoh6@gmail.com" class="contact-link">edwinnyamoh6@gmail.com</a>
+                                <a href="tel:+23278791943" class="contact-link">+23278791943</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 3 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/DAVID MARX.jpg" alt="David Marx" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">DM</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>DAVID MARX</h3>
+                            <p class="staff-role">CPS-W</p>
+                            <div class="staff-contact">
+                                <a href="mailto:david.marx@posteo.de" class="contact-link">david.marx@posteo.de</a>
+                                <a href="tel:+23273455039" class="contact-link">+23273455039</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 4 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/SEFINATU YAKUBU.jpg" alt="Sefinatu Yakubu" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">SY</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>SEFINATU YAKUBU</h3>
+                            <p class="staff-role">Admin Officer</p>
+                            <div class="staff-contact">
+                                <a href="mailto:sefiwayn6@gmail.com" class="contact-link">sefiwayn6@gmail.com</a>
+                                <a href="tel:+23275855589" class="contact-link">+23275855589</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 5 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/ABUBAKARR KALLAY.jpg" alt="Amadou B. Tolno" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">ABT</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>AMADOU B. TOLNO</h3>
+                            <p class="staff-role">Analysis Planning Monitoring & Evaluation (APME)</p>
+                            <div class="staff-contact">
+                                <a href="mailto:amadoubabatolnoe@gmail.com" class="contact-link">amadoubabatolnoe@gmail.com</a>
+                                <a href="tel:+23276576166" class="contact-link">+23276576166</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 6 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/Ishmail fofanah.jpeg" alt="Ishmail Fofanah" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">IF</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>ISHMAIL FOFANAH</h3>
+                            <p class="staff-role">Finance Officer</p>
+                            <div class="staff-contact">
+                                <a href="mailto:ifofanahwayn@gmail.com" class="contact-link">ifofanahwayn@gmail.com</a>
+                                <a href="tel:+23299697293" class="contact-link">+23299697293</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 7 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/WUYAH MARGAO.jpg" alt="Wuyah Margao" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">WM</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>WUYAH MARGAO</h3>
+                            <p class="staff-role">Project Officer & CPS 1</p>
+                            <div class="staff-contact">
+                                <a href="mailto:wuyahwayn@gmail.com" class="contact-link">wuyahwayn@gmail.com</a>
+                                <a href="tel:+23275366036" class="contact-link">+23275366036</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 8 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/Adama Lavalie.jpeg" alt="Adama Lavalie" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">AL</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>ADAMA LAVALIE</h3>
+                            <p class="staff-role">Finance Officer II</p>
+                            <div class="staff-contact">
+                                <a href="mailto:lavalieadama9@gmail.com" class="contact-link">lavalieadama9@gmail.com</a>
+                                <a href="tel:+23230299061" class="contact-link">+23230299061</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 9 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/IBRAHIM SORIE KAMARA.jpg" alt="Ibrahim Sorie Kamara" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">ISK</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>IBRAHIM SORIE KAMARA</h3>
+                            <p class="staff-role">IT & Media Officer</p>
+                            <div class="staff-contact">
+                                <a href="mailto:ibrahim.sorie@wayn.org" class="contact-link">ibrahim.sorie@wayn.org</a>
+                                <a href="tel:+23231360084" class="contact-link">+232 31 360084</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 10 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/ISHA SESAY.jpg" alt="Isha Sesay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">IS</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>ISHA SESAY</h3>
+                            <p class="staff-role">Dignity Project Officer</p>
+                            <div class="staff-contact">
+                                <a href="mailto:sesayisha808@gmail.com" class="contact-link">sesayisha808@gmail.com</a>
+                                <a href="tel:+23231059409" class="contact-link">+23231059409</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 11 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/ISHA KALOKOH.jpg" alt="Isha Kalokoh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">IK</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>ISHA KALOKOH</h3>
+                            <p class="staff-role">Funding & Partnership Officer</p>
+                            <div class="staff-contact">
+                                <a href="mailto:ishakalokoh2035@gmail.com" class="contact-link">ishakalokoh2035@gmail.com</a>
+                                <a href="tel:+23276576166" class="contact-link">+23276576166</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Member 12 -->
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="images/Peter Koroma_1.jpeg" alt="Peter Koroma" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                            <div class="staff-initials">PK</div>
+                        </div>
+                        <div class="staff-info">
+                            <h3>PETER KOROMA</h3>
+                            <p class="staff-role">Procurement Officer</p>
+                            <div class="staff-contact">
+                                <a href="mailto:peterkoroma@gmail.com" class="contact-link">peterkoroma@gmail.com</a>
+                                <a href="tel:+23277567954" class="contact-link">+232 77 567954</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+        document.querySelector('.navbar-toggle').addEventListener('click', function() {
+            document.querySelector('.navbar-menu').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
